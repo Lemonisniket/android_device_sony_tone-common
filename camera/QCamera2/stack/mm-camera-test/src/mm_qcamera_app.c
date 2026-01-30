@@ -255,6 +255,9 @@ int mm_app_cache_ops(mm_camera_app_meminfo_t *mem_info,
     struct ion_flush_data cache_inv_data;
     struct ion_custom_data custom_data;
 
+    (void)mem_info;
+    (void)cmd;
+
 #ifdef USE_ION
     if (NULL == mem_info) {
         LOGE("mem_info is NULL, return here");
@@ -1308,10 +1311,11 @@ int setFlipMode(mm_camera_test_obj_t *test_obj, cam_flip_t mode)
     memset(&param, 0, sizeof(cam_stream_parm_buffer_t));
     memset(&param2, 0, sizeof(cam_stream_parm_buffer_t));
 
-    if (test_obj->zsl_enabled)
+    if (test_obj->zsl_enabled) {
       channel =  &test_obj->channels[MM_CHANNEL_TYPE_ZSL];
-    else
+    } else {
       channel =  &test_obj->channels[MM_CHANNEL_TYPE_PREVIEW];
+    }
 
       /* find snapshot stream */
       for (i = 0; i < channel->num_streams; i++) {

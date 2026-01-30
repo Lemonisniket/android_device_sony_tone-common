@@ -30,6 +30,8 @@
 #ifndef __MM_QCAMERA_SOCKET_H__
 #define __MM_QCAMERA_SOCKET_H__
 
+typedef uint32_t in_addr_t;
+
 // System dependencies
 #include <arpa/inet.h>
 
