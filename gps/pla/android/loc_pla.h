@@ -39,7 +39,10 @@ extern "C" {
 #endif
 
 #include <cutils/properties.h>
-#include <cutils/threads.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <sys/syscall.h>
+#include <pthread.h>
 #include <cutils/sched_policy.h>
 #include <cutils/android_filesystem_config.h>
 #include <string.h>
@@ -64,3 +67,7 @@ extern "C" {
 #endif /*__cplusplus */
 
 #endif /* __LOC_PLA__ */
+
+#ifndef gettid
+#define gettid() ((pid_t)syscall(SYS_gettid))
+#endif
