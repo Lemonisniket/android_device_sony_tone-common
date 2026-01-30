@@ -1,3 +1,6 @@
+# BPF
+ro.kernel.ebpf.supported=false
+
 # Data
 ro.vendor.use_data_netmgrd=true
 persist.data.netmgrd.qos.enable=true
